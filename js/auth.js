@@ -1,0 +1,38 @@
+
+
+function register() {
+  let username = document.getElementById("username").value;
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  let exists = users.find(u => u.email === email);
+  if (exists) {
+    alert("User already exists");
+    return;
+  }
+
+  users.push({ username, email, password });
+  localStorage.setItem("users", JSON.stringify(users));
+
+  alert("Registered Successfully");
+  location.href = "index.html";
+}
+
+function login() {
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  let user = users.find(u => u.email === email && u.password === password);
+
+  if (user) {
+    localStorage.setItem("isLoggedIn", "true");
+    localStorage.setItem("currentUser", email);
+    location.href = "dashboard.html";
+  } else {
+    alert("Invalid credentials");
+  }
+}

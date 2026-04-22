@@ -1,0 +1,30 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Welcome to Quiz App</h1>
+
+  <button onclick="startQuiz()">Start Quiz</button>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+function startQuiz(){
+  location.href = "quiz.html";
+}
+
+function logout(){
+  localStorage.clear();
+  location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
